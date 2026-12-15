@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketentrycompliancejpn.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn")
+  (:iri-base "https://itonami.cloud/ns/market-entry-compliance-jpn#")
+
+  (class :market-entry-compliance-jpn/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-jpn/entityId)
+    (:required [:market-entry-compliance-jpn/entityId :market-entry-compliance-jpn/legalName :market-entry-compliance-jpn/iso3166Code :market-entry-compliance-jpn/incorporationDate :market-entry-compliance-jpn/isForeignEntity])
+    (:invariant "If OperatorEntity.isForeignEntity is true, then at least one linked ResidentRepresentative.isDesignated must be true before any FilingRecord")
+    (:meaning "Enforces that a foreign operator cannot submit a filing without a designated resident representative."))
+
+  (class :market-entry-compliance-jpn/JurisdictionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-jpn/jurisdictionId)
+    (:required [:market-entry-compliance-jpn/jurisdictionId :market-entry-compliance-jpn/prefectureName :market-entry-compliance-jpn/jpnCode :market-entry-compliance-jpn/localContentRuleCount :market-entry-compliance-jpn/lastAssessedAt :market-entry-compliance-jpn/filingId])
+    (:invariant "ComplianceEngagement.status must transition through intake → jurisdiction-assess → filing-draft → filing-submit → closed in order; no backwa")
+    (:meaning "Ensures compliance engagements follow the defined phase progression."))
+
+  (class :market-entry-compliance-jpn/ComplianceEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-jpn/engagementId)
+    (:required [:market-entry-compliance-jpn/engagementId :market-entry-compliance-jpn/status :market-entry-compliance-jpn/startedAt :market-entry-compliance-jpn/targetDeadline :market-entry-compliance-jpn/isGovernorActive :market-entry-compliance-jpn/entityId])
+    (:invariant "Each FilingRecord must be linked to exactly one JurisdictionRecord, and the jurisdiction's jpnCode must match the filing's target authority.")
+    (:meaning "Guarantees that every filing is scoped to exactly one jurisdiction."))
+
+  (class :market-entry-compliance-jpn/FilingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-jpn/filingId)
+    (:required [:market-entry-compliance-jpn/filingId :market-entry-compliance-jpn/filingType :market-entry-compliance-jpn/draftedAt :market-entry-compliance-jpn/submittedAt :market-entry-compliance-jpn/isResidentRepRequired :market-entry-compliance-jpn/engagementId])
+    (:invariant "If ComplianceEngagement.status is not 'closed', then ComplianceEngagement.isGovernorActive must be true.")
+    (:meaning "Ensures the compliance governor actively monitors all open engagements."))
+
+  (class :market-entry-compliance-jpn/ResidentRepresentative
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-jpn/repId)
+    (:required [:market-entry-compliance-jpn/repId :market-entry-compliance-jpn/repName :market-entry-compliance-jpn/isDesignated :market-entry-compliance-jpn/designationDate :market-entry-compliance-jpn/qualificationLevel :market-entry-compliance-jpn/entityId])
+    (:invariant "If ProcurementOpportunity.closingDate is before the current timestamp, then no new FilingRecord may be linked to the associated ComplianceEn")
+    (:meaning "Prevents engagement actions on expired procurement opportunities."))
+
+  (class :market-entry-compliance-jpn/ProcurementOpportunity
+    (:extends [:kotoba/Resource])
+    (:implements [:market-entry-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :market-entry-compliance-jpn/opportunityId)
+    (:required [:market-entry-compliance-jpn/opportunityId :market-entry-compliance-jpn/tenderTitle :market-entry-compliance-jpn/issuingAuthority :market-entry-compliance-jpn/publicationDate :market-entry-compliance-jpn/closingDate :market-entry-compliance-jpn/estimatedValueYen :market-entry-compliance-jpn/engagementId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A public-procurement tender or contract opportunity in Japan that the operator is eligible to pursue."))
+
+  (relation :market-entry-compliance-jpn/operatorEngagement
+    (:from :market-entry-compliance-jpn/OperatorEntity)
+    (:to :market-entry-compliance-jpn/ComplianceEngagement)
+    (:foreign-key :market-entry-compliance-jpn/entityId))
+
+  (relation :market-entry-compliance-jpn/engagementFiling
+    (:from :market-entry-compliance-jpn/ComplianceEngagement)
+    (:to :market-entry-compliance-jpn/FilingRecord)
+    (:foreign-key :market-entry-compliance-jpn/engagementId))
+
+  (relation :market-entry-compliance-jpn/filingJurisdiction
+    (:from :market-entry-compliance-jpn/FilingRecord)
+    (:to :market-entry-compliance-jpn/JurisdictionRecord)
+    (:foreign-key :market-entry-compliance-jpn/filingId))
+
+  (relation :market-entry-compliance-jpn/operatorResidentRep
+    (:from :market-entry-compliance-jpn/OperatorEntity)
+    (:to :market-entry-compliance-jpn/ResidentRepresentative)
+    (:foreign-key :market-entry-compliance-jpn/entityId))
+
+  (relation :market-entry-compliance-jpn/engagementOpportunity
+    (:from :market-entry-compliance-jpn/ComplianceEngagement)
+    (:to :market-entry-compliance-jpn/ProcurementOpportunity)
+    (:foreign-key :market-entry-compliance-jpn/engagementId))
+
+  (action :market-entry-compliance-jpn/open-engagement
+    (:target :market-entry-compliance-jpn/ComplianceEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new compliance engagement for an operator targeting a specific jurisdiction, setting the status to intake."))
+
+  (action :market-entry-compliance-jpn/assess-jurisdiction
+    (:target :market-entry-compliance-jpn/JurisdictionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the jurisdiction assessment to identify applicable local-content rules, tax obligations, and registration requirements."))
+
+  (action :market-entry-compliance-jpn/draft-filing
+    (:target :market-entry-compliance-jpn/FilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a draft of the required regulatory filing based on the jurisdiction assessment and operator profile."))
+
+  (action :market-entry-compliance-jpn/submit-filing
+    (:target :market-entry-compliance-jpn/FilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit the drafted filing to the relevant Japanese authority and record the submission timestamp."))
+
+  (action :market-entry-compliance-jpn/designate-resident-rep
+    (:target :market-entry-compliance-jpn/ResidentRepresentative)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally designate a Japanese-resident representative for the operator to satisfy the 日本居住代理人 requirement."))
+
+  (action :market-entry-compliance-jpn/evaluate-opportunity-eligibility
+    (:target :market-entry-compliance-jpn/ProcurementOpportunity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Check whether the operator meets all qualification requirements for a specific procurement opportunity."))
+
+)
