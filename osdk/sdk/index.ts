@@ -1,23 +1,16 @@
-export {
-  assessJurisdiction,
-  designateResidentRep,
-  draftFiling,
-  evaluateOpportunityEligibility,
-  openEngagement,
-  submitFiling,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceEngagement,
-  FilingRecord,
-  JurisdictionRecord,
-  OperatorEntity,
-  ProcurementOpportunity,
-  ResidentRepresentative,
+  RepositoryAnchor,
+  Iso3166JpnConceptNode,
+  Iso3166JpnCrosswalkEdge,
+  Iso3166JpnReceipt,
+  Iso3166JpnSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
