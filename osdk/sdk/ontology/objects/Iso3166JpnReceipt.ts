@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
+import type { Iso3166JpnSchemeEntry } from './Iso3166JpnSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ResidentRepresentative {
+export namespace Iso3166JpnReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designationDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDesignated'
-    | 'qualificationLevel'
-    | 'repId'
-    | 'repName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operator: $SingleLinkAccessor<OperatorEntity>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace ResidentRepresentative {
     /**
      *   property status: active
      *
-     *   display name: 'DesignationDate'
-     */
-    readonly designationDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace ResidentRepresentative {
     /**
      *   property status: active
      *
-     *   display name: 'IsDesignated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDesignated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualificationLevel'
+     *   display name: 'ReceiptId'
      */
-    readonly qualificationLevel: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RepId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly repId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepName'
+     *   display name: 'RootCid'
      */
-    readonly repName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ResidentRepresentative {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ResidentRepresentative, ResidentRepresentative.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnReceipt, Iso3166JpnReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResidentRepresentative.Props = keyof ResidentRepresentative.Props,
-  > = $Osdk.Instance<ResidentRepresentative, OPTIONS, K>;
+    K extends keyof Iso3166JpnReceipt.Props = keyof Iso3166JpnReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResidentRepresentative.Props = keyof ResidentRepresentative.Props,
+    K extends keyof Iso3166JpnReceipt.Props = keyof Iso3166JpnReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ResidentRepresentative extends $ObjectTypeDefinition {
+export interface Iso3166JpnReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ResidentRepresentative';
-  primaryKeyApiName: 'repId';
+  apiName: 'Iso3166JpnReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ResidentRepresentative.ObjectSet;
-    props: ResidentRepresentative.Props;
-    linksType: ResidentRepresentative.Links;
-    strictProps: ResidentRepresentative.StrictProps;
-    requiredProps: 'repId';
-    apiName: 'ResidentRepresentative';
-    description: 'A Japanese-resident individual or entity designated to act on behalf of a foreign operator for regulatory filings (全省庁統一資格 / 日本居住代理人).';
-    displayName: 'Resident Representative';
+    objectSet: Iso3166JpnReceipt.ObjectSet;
+    props: Iso3166JpnReceipt.Props;
+    linksType: Iso3166JpnReceipt.Links;
+    strictProps: Iso3166JpnReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN.';
+    displayName: 'ISO3166-JPN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface ResidentRepresentative extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operator: $ObjectMetadata.Link<OperatorEntity, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'repId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface ResidentRepresentative extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DesignationDate'
-       */
-      designationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface ResidentRepresentative extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDesignated'
+       *   display name: 'OntologyVerificationState'
        */
-      isDesignated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualificationLevel'
+       *   display name: 'ReceiptId'
        */
-      qualificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepId'
+       *   display name: 'RepositoryAnchorId'
        */
-      repId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepName'
+       *   display name: 'RootCid'
        */
-      repName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ResidentRepresentative extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ResidentRepresentative';
+    rid: 'ri.Iso3166JpnReceipt';
     status: 'ACTIVE';
-    titleProperty: 'repId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ResidentRepresentative = {
+export const Iso3166JpnReceipt = {
   type: 'object',
-  apiName: 'ResidentRepresentative',
+  apiName: 'Iso3166JpnReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'repId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ResidentRepresentative',
+    rid: 'ri.Iso3166JpnReceipt',
   },
-} satisfies ResidentRepresentative & { internalDoNotUseMetadata: { rid: string } } as ResidentRepresentative;
+} satisfies Iso3166JpnReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnReceipt;

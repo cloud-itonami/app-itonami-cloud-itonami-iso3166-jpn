@@ -1,6 +1,6 @@
-export { ComplianceEngagement } from './objects/ComplianceEngagement.js';
-export { FilingRecord } from './objects/FilingRecord.js';
-export { JurisdictionRecord } from './objects/JurisdictionRecord.js';
-export { OperatorEntity } from './objects/OperatorEntity.js';
-export { ProcurementOpportunity } from './objects/ProcurementOpportunity.js';
-export { ResidentRepresentative } from './objects/ResidentRepresentative.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166JpnConceptNode } from './objects/Iso3166JpnConceptNode.js';
+export { Iso3166JpnCrosswalkEdge } from './objects/Iso3166JpnCrosswalkEdge.js';
+export { Iso3166JpnReceipt } from './objects/Iso3166JpnReceipt.js';
+export { Iso3166JpnSchemeEntry } from './objects/Iso3166JpnSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
